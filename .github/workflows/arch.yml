@@ -1,0 +1,59 @@
+# Code & Powered by: Octávio Filipe Pereira Gonçalves / CT7BFV
+# © 2026 Octávio Filipe Pereira Gonçalves — Todos os direitos reservados
+# Licença GPL v3 (https://www.gnu.org/licenses/gpl-3.0.pt-br.html | https://www.gnu.org/licenses/gpl-3.0.html.en)
+# Installs LogBeamLink as the README says (git clone, makepkg -si) on a clean Arch Linux, with the tests; checks
+# that the .SRCINFO is the one makepkg writes for the PKGBUILD, the PKGBUILD and the package with namcap; opens the
+# program (demonstration) and removes it.
+
+name: arch
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  arch:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    timeout-minutes: 60
+    steps:
+      - name: Tools
+        run: |
+          pacman-key --init
+          pacman -Syu --noconfirm --needed base-devel git namcap sudo xorg-server-xvfb dbus
+          useradd -m construtor
+          echo 'construtor ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/construtor
+
+      - name: git clone and makepkg -si, as in the README
+        run: |
+          cd /home/construtor
+          sudo -u construtor git clone "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" logbeamlink-arch
+          cd logbeamlink-arch
+          sudo -u construtor git checkout -q "$GITHUB_SHA"
+          sudo -u construtor makepkg -si --noconfirm
+          pacman -Qi logbeamlink
+
+      - name: The .SRCINFO, as makepkg writes it
+        run: |
+          cd /home/construtor/logbeamlink-arch
+          sudo -u construtor makepkg --printsrcinfo | diff -u .SRCINFO -
+
+      - name: Check (namcap)
+        run: |
+          cd /home/construtor/logbeamlink-arch
+          namcap PKGBUILD
+          namcap logbeamlink-*.pkg.tar.zst
+
+      - name: Open the program and remove it
+        run: |
+          Xvfb :99 -screen 0 1400x900x24 >/dev/null 2>&1 &
+          sleep 2
+          DISPLAY=:99 GDK_BACKEND=x11 GSK_RENDERER=cairo dbus-run-session -- logbeamlink --demonstracao > demo.log 2>&1 &
+          p=$!
+          sleep 10
+          if kill -0 $p 2>/dev/null; then echo "a correr"; else echo "FECHOU"; cat demo.log; exit 1; fi
+          pkill -f 'logbeamlink --demonstracao' || true
+          sleep 2
+          pacman -R --noconfirm logbeamlink
+          if command -v logbeamlink; then echo "ERRO: ainda instalado"; exit 1; fi
+          echo "removido"

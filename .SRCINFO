@@ -1,0 +1,24 @@
+pkgbase = logbeamlink
+	pkgdesc = Client for the EchoLink® network
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://logbeam.org/logbeamlink/
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = alsa-lib
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gsm
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = pango
+	optdepends = noto-fonts-emoji: country flags
+	optdepends = libnotify: desktop notifications
+	options = !debug
+	source = logbeamlink-1.2.0.tar.gz::https://github.com/octaviofilipepereira/LogBeamLink/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = 5246aec8a4f038f05cba71eab28e6625f7fd902a545883a781b1d51c5d38d83b
+
+pkgname = logbeamlink

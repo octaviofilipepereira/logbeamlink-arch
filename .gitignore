@@ -1,0 +1,7 @@
+# what makepkg leaves in the folder
+/src/
+/pkg/
+/LogBeamLink-*/
+*.tar.gz
+*.pkg.tar.zst
+*.log
