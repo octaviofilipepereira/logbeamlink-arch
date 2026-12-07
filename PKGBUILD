@@ -6,7 +6,7 @@
 # the program, the menu entry, the icons and the licences. Built and checked by .github/workflows/linux.yml.
 
 pkgname=logbeamlink
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Client for the EchoLink® network"
 arch=('x86_64')
@@ -14,12 +14,15 @@ url="https://logbeam.org/logbeamlink/"
 license=('GPL-3.0-or-later')
 depends=('alsa-lib' 'cairo' 'glib2' 'glibc' 'gsm' 'gtk4' 'hicolor-icon-theme' 'libgcc' 'pango')
 makedepends=('cargo')
-# Cargo.toml already strips the program: no -debug package
-options=('!debug')
+# Cargo.toml already strips the program: no -debug package. No LTO from makepkg either: its -flto C objects (of ring,
+# the HTTPS of rustls) can't be read by the linker Rust uses (lld), and the program doesn't link.
+options=('!debug' '!lto')
+# the network test when installing (UDP 5198 and 5199 from the EchoLink server), kept in /var/lib/logbeamlink
+install=logbeamlink.install
 optdepends=('noto-fonts-emoji: country flags'
             'libnotify: desktop notifications')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/octaviofilipepereira/LogBeamLink/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5246aec8a4f038f05cba71eab28e6625f7fd902a545883a781b1d51c5d38d83b')
+sha256sums=('2c1ba99ca14902c6bf988f23f2819e959c35eb4d820e93bf20b4edeeec1fac8d')
 
 prepare() {
   cd "LogBeamLink-$pkgver"
