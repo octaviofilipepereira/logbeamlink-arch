@@ -6,7 +6,7 @@
 # the program, the menu entry, the icons and the licences. Built and checked by .github/workflows/linux.yml.
 
 pkgname=logbeamlink
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Client for the EchoLink® network"
 arch=('x86_64')
@@ -22,7 +22,7 @@ install=logbeamlink.install
 optdepends=('noto-fonts-emoji: country flags'
             'libnotify: desktop notifications')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/octaviofilipepereira/LogBeamLink/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2c1ba99ca14902c6bf988f23f2819e959c35eb4d820e93bf20b4edeeec1fac8d')
+sha256sums=('2b8cbfc13f1aca3c652559b41bce27149065d409be37d6fa216d28ae44ac0b84')
 
 prepare() {
   cd "LogBeamLink-$pkgver"
